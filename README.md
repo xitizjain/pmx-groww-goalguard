@@ -11,4 +11,4 @@ Explainable goal-first investing engine for early-career salaried earners (6–3
 
 ## Run the Engine
 ```bash
-python3 engine/goalguard_engine.py
+python .\goalguard_engine.py
