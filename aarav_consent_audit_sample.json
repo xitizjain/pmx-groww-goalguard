@@ -1,0 +1,45 @@
+{
+  "audit_id": "GG-AUDIT-2026-1228-AARAV-001",
+  "timestamp_utc": "2026-12-27T19:19:07Z",
+  "engine_mode": "DETERMINISTIC_RULES_V1 (LLM_EXPLAINER_ONLY)",
+  "user_inputs": {
+    "goal": "Bike purchase",
+    "horizon_months": 24,
+    "price_today_inr": 120000.0,
+    "current_savings_inr": 40000.0,
+    "monthly_sip_inr": 3000.0,
+    "separate_emergency_fund": true,
+    "income_stability": "moderate",
+    "risk_capacity": "moderate"
+  },
+  "computed_outputs": {
+    "inflation_adjusted_target_inr": 132300.0,
+    "initial_allocation_pct": {
+      "savings_liquid": 15,
+      "debt_mf": 60,
+      "equity_large_cap": 25
+    },
+    "initial_split_inr": {
+      "savings_liquid": 6000.0,
+      "debt_mf": 24000.0,
+      "equity_large_cap": 10000.0
+    },
+    "illustrative_m24_corpus_inr": 121698.26,
+    "projected_shortfall_inr": 10601.74,
+    "recovery_levers": [
+      "Zero-equity option: raise SIP by +\u20b9375/mo (to \u20b93,375/mo) in 100% debt MF",
+      "Timeline option: extend deadline by ~3 months at \u20b93,000/mo"
+    ]
+  },
+  "disclosures": {
+    "returns_guaranteed": false,
+    "tax_and_exit_load_note": "STCG/LTCG taxes, fund expense ratios, and applicable exit loads are excluded from baseline projections and shown prior to order placement.",
+    "regulatory_boundary": "Informational planning support; not personalised SEBI-registered investment advice."
+  },
+  "consent_gate": {
+    "autonomous_execution_allowed": false,
+    "required_action": "EXPLICIT_USER_TAP_APPROVE",
+    "status": "AWAITING_USER_CONSENT",
+    "approved_at_utc": null
+  }
+}
