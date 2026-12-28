@@ -8,14 +8,16 @@ Disclaimer:
   NOT SEBI-registered investment advice or a guarantee of future returns.
 
 Usage:
-  python3 goalguard_engine.py
+  python goalguard_engine.py
   (Edit the `GoalInput` parameters inside `main()` to test any user/scenario.)
 """
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from datetime import datetime, timezone
+from pathlib import Path
 import csv
 import json
+import sys
 from typing import Dict, List, Optional, Tuple
 
 
@@ -249,24 +251,33 @@ def build_consent_audit_card(inp: GoalInput, res: Dict[str, object]) -> Dict[str
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
     base = GoalInput()
     res_base = run_simulation(base, return_ledger=True)
 
-    # Save traceable M0-M24 CSV ledger
-    csv_path = "artifacts/file_generation/ttl=63d/output/aarav_m0_m24_ledger.csv"
+    # Save outputs inside an 'output' folder right next to this script
+    out_dir = Path(__file__).resolve().parent / "output"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    csv_path = out_dir / "aarav_m0_m24_ledger.csv"
     with open(csv_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(res_base["ledger"][0].keys()))
         writer.writeheader()
         writer.writerows(res_base["ledger"])
 
-    # Save JSON audit trail payload
     audit = build_consent_audit_card(base, res_base)
-    json_path = "artifacts/file_generation/ttl=63d/output/aarav_consent_audit_sample.json"
+    json_path = out_dir / "aarav_consent_audit_sample.json"
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(audit, f, indent=2)
 
     print("=== BASE RUN ===")
-    print(f"Target: ₹{res_base['target']:,.2f} | Final: ₹{res_base['final_corpus']:,.2f} | Shortfall: ₹{res_base['shortfall']:,.2f}")
+    print(
+        f"Target: ₹{res_base['target']:,.2f} | "
+        f"Final: ₹{res_base['final_corpus']:,.2f} | "
+        f"Shortfall: ₹{res_base['shortfall']:,.2f}"
+    )
     print(f"Saved CSV ledger: {csv_path} ({len(res_base['ledger'])} rows)")
     print(f"Saved JSON audit: {json_path}")
 
